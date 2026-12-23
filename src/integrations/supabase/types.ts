@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -24,7 +24,7 @@ export type Database = {
           matched_budget_brand: string | null
           matched_ideal_brand: string | null
           protein_need: number | null
-          responses: Json
+          responses: NonNullable<Json>
           session_key: string
           survey_current_brand: string | null
           survey_frustration: string | null
@@ -32,6 +32,7 @@ export type Database = {
           updated_at: string
           user_name: string | null
         }
+        ComputedFields: never
         Insert: {
           bmi?: number | null
           completed?: boolean
@@ -41,7 +42,7 @@ export type Database = {
           matched_budget_brand?: string | null
           matched_ideal_brand?: string | null
           protein_need?: number | null
-          responses?: Json
+          responses?: NonNullable<Json>
           session_key: string
           survey_current_brand?: string | null
           survey_frustration?: string | null
@@ -58,7 +59,7 @@ export type Database = {
           matched_budget_brand?: string | null
           matched_ideal_brand?: string | null
           protein_need?: number | null
-          responses?: Json
+          responses?: NonNullable<Json>
           session_key?: string
           survey_current_brand?: string | null
           survey_frustration?: string | null
@@ -75,6 +76,7 @@ export type Database = {
           path: string | null
           visit_key: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -106,6 +108,7 @@ export type Database = {
           survey_frustration: string | null
           survey_sachet_interest: string | null
         }
+        ComputedFields: never
         Insert: {
           bmi?: number | null
           created_at?: string
